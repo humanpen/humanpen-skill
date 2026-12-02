@@ -110,7 +110,7 @@ python3 scripts/humanpen.py humanize paper.docx --report turnitin.pdf
 python3 scripts/humanpen.py humanize paper.docx --segments-file passages.json
 
 # 文字数を制限（試験的機能——文字数の制限は AI 率低減の効果を弱めます）。
-# 全体の範囲、またはレポートが指摘した段落ごとの範囲：
+# 全体の範囲（--min-words/--max-words）、または `report` で各指摘箇所の原文と語数（words）を取得して段落ごとに指定：
 python3 scripts/humanpen.py humanize paper.docx --min-words 1500 --max-words 1800
 python3 scripts/humanpen.py humanize paper.docx --report turnitin.pdf --segments-file budgets.json
 

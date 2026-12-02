@@ -43,8 +43,10 @@ python3 scripts/humanpen.py free-rehumanize <job_id> --report new-turnitin.pdf
 Optional length control — EXPERIMENTAL, a word limit noticeably weakens AI-rate reduction, so skip it unless a length is required:
 
 ```bash
+# Whole document only (never combine --min-words/--max-words with --report):
 python3 scripts/humanpen.py humanize paper.docx --min-words 1500 --max-words 1800
-# Per-passage budgets for the report's flagged passages:
+# Per-passage caps on a report's auto-flagged passages (`report` prints each segment's text + words):
+python3 scripts/humanpen.py report turnitin.pdf          # -> segments: [{"text": ..., "words": N}, ...]
 python3 scripts/humanpen.py humanize paper.docx --report turnitin.pdf --segments-file budgets.json
 ```
 

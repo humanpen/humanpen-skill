@@ -108,7 +108,8 @@ python3 scripts/humanpen.py humanize paper.docx --report turnitin.pdf
 python3 scripts/humanpen.py humanize paper.docx --segments-file passages.json
 
 # Constrain length (EXPERIMENTAL - a word limit weakens AI-rate reduction).
-# Whole document, or per-passage budgets for the report's flagged passages:
+# Whole document (--min-words/--max-words), or per-passage bounds on a report's
+# flagged passages (`report` prints each segment's text and words -> budgets.json):
 python3 scripts/humanpen.py humanize paper.docx --min-words 1500 --max-words 1800
 python3 scripts/humanpen.py humanize paper.docx --report turnitin.pdf --segments-file budgets.json
 

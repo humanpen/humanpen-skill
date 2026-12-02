@@ -310,9 +310,8 @@ def _load_segments_file(path: str) -> str:
 
     The file is a JSON array of {text, min_words?, max_words?}, or of plain
     strings: passages to rewrite with no word limit. Either way only those
-    passages are touched. This maps the user-facing names onto the API's
-    {text, word_min?, word_max?} and returns the JSON string the multipart
-    ``segments`` field expects.
+    passages are touched, and returns the JSON string the multipart ``segments``
+    field expects.
     """
 
     segments: list[dict] = []
@@ -323,9 +322,9 @@ def _load_segments_file(path: str) -> str:
             raise HumanPenError('each segment needs a non-empty "text"', code='INVALID_SEGMENTS')
         segment: dict = {'text': item['text']}
         if item.get('min_words') is not None:
-            segment['word_min'] = item['min_words']
+            segment['min_words'] = item['min_words']
         if item.get('max_words') is not None:
-            segment['word_max'] = item['max_words']
+            segment['max_words'] = item['max_words']
         segments.append(segment)
     return json.dumps(segments, ensure_ascii=False)
 
@@ -354,7 +353,8 @@ def cmd_humanize(args) -> int:
     if whole_band and args.report:
         raise HumanPenError(
             '--min-words/--max-words target the whole document and cannot combine with --report, '
-            'which rewrites only the flagged passages. For per-passage limits use --segments-file.',
+            'which rewrites only the flagged passages. Run `report <pdf>` to read each flagged passage '
+            'and its word count, then pass --report <pdf> --segments-file budgets.json.',
             code='INVALID_WORD_BUDGET')
     if whole_band and args.segments_file:
         raise HumanPenError(
@@ -365,8 +365,8 @@ def cmd_humanize(args) -> int:
         'strategy': args.strategy,
         'additional_instructions': args.instructions,
         '_report_path': args.report,
-        'word_min': args.min_words,
-        'word_max': args.max_words,
+        'min_words': args.min_words,
+        'max_words': args.max_words,
     }
     if args.segments_file:
         fields['segments'] = _load_segments_file(args.segments_file)
@@ -425,6 +425,7 @@ def cmd_report(args) -> int:
         'report_type': parsed.get('report_type'),
         'ai_percent': parsed.get('ai_percent'),
         'segment_count': parsed.get('segment_count'),
+        'flagged_words': parsed.get('flagged_words'),
         'page_count': parsed.get('page_count'),
         'segments': parsed.get('segments'),
     }, ensure_ascii=False, indent=2))
@@ -945,17 +946,19 @@ def build_parser() -> argparse.ArgumentParser:
                                            'flagged passages are rewritten')
     humanize.add_argument('--instructions', help='extra requirements for this job')
     humanize.add_argument('--min-words', dest='min_words', type=int, metavar='N',
-                          help='lower word bound for the rewritten document (optional). EXPERIMENTAL: a word '
+                          help='lower word bound for the whole rewritten document (optional). EXPERIMENTAL: a word '
                                'limit noticeably weakens AI-rate reduction, so omit unless a length is '
-                               'required. Not with --report or --segments-file')
+                               'required. Whole-document only: not with --report or --segments-file '
+                               '(use --segments-file to cap report-flagged passages)')
     humanize.add_argument('--max-words', dest='max_words', type=int, metavar='N',
-                          help='upper word bound for the rewritten document (optional). Same caveat and '
+                          help='upper word bound for the whole rewritten document (optional). Same caveat and '
                                'exclusivity as --min-words')
     humanize.add_argument('--segments-file', dest='segments_file', metavar='PATH',
-                          help='JSON file of passages to rewrite, only these: plain strings, or '
-                               '{"text": ..., "min_words": N, "max_words": N} for per-passage word control. '
-                               'With --report, take the texts from the `report` command. Word limits are '
-                               'EXPERIMENTAL (see --min-words). Not with --min-words/--max-words')
+                          help='JSON file of passages and/or per-passage word bounds: plain strings, or '
+                               '[{"text": ..., "min_words": N, "max_words": N}]. Alone it rewrites only those '
+                               'passages; with --report, run `report <pdf>` first (each segment has text + words) '
+                               'to set per-passage bounds on the auto-flagged passages. Word limits are '
+                               'EXPERIMENTAL (0.1x-2x of segment words; see --min-words). Not with --min-words/--max-words')
     humanize.set_defaults(func=cmd_humanize)
 
     free_rehumanize = subparsers.add_parser(

@@ -103,7 +103,8 @@ python3 scripts/humanpen.py humanize paper.docx --report turnitin.pdf
 # 或只重写自选段落：包含其精确原文的 JSON 列表
 python3 scripts/humanpen.py humanize paper.docx --segments-file passages.json
 
-# 限定篇幅（试验功能——限定字数会削弱降 AI 效果）。整篇区间，或对报告标出的段落逐段设区间：
+# 限定篇幅（试验功能——限定字数会削弱降 AI 效果）。整篇区间（--min-words/--max-words），
+# 或先用 report 读取各标红片段原文与 words 词数，再通过 --segments-file 逐段限定区间：
 python3 scripts/humanpen.py humanize paper.docx --min-words 1500 --max-words 1800
 python3 scripts/humanpen.py humanize paper.docx --report turnitin.pdf --segments-file budgets.json
 
