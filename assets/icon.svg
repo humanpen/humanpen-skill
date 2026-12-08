@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="HumanPen">
+  <rect width="64" height="64" rx="12" fill="#0F766E"/>
+  <path d="M18 44 L28 14 H36 L26 44 Z" fill="#ECFDF5"/>
+  <path d="M34 14 H42 L48 44 H40 Z" fill="#99F6E4"/>
+  <circle cx="46" cy="18" r="4" fill="#FDE68A"/>
+</svg>

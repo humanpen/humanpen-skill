@@ -1,0 +1,48 @@
+{
+  "name": "humanpen",
+  "version": "1.8.1",
+  "description": "Lower AI-detection scores, fix citations, condense, and translate document files while keeping formatting, tables, citations, and formulas intact.",
+  "author": {
+    "name": "HumanPen",
+    "email": "support@humanpen.net",
+    "url": "https://humanpen.net"
+  },
+  "homepage": "https://humanpen.net",
+  "repository": "https://github.com/humanpen/humanpen-skill",
+  "license": "Apache-2.0",
+  "keywords": [
+    "agent-skill",
+    "codex",
+    "humanize",
+    "ai-detection",
+    "citations",
+    "document-translation",
+    "academic-writing",
+    "humanpen"
+  ],
+  "interface": {
+    "displayName": "HumanPen",
+    "shortDescription": "Humanize, translate, condense, and fix citations in document files",
+    "longDescription": "Point HumanPen at a .docx/.pptx (and related formats for translate) to lower AI-detection signals, normalize citation styles, condense to a word budget, or translate while preserving layout. Jobs run on HumanPen cloud credits; local scripts never print document contents back into chat.",
+    "developerName": "HumanPen",
+    "category": "Productivity",
+    "websiteURL": "https://humanpen.net",
+    "composerIcon": "./assets/icon.svg",
+    "logo": "./assets/icon.svg",
+    "capabilities": [
+      "document-humanize",
+      "citation-formatting",
+      "document-condense",
+      "document-translate",
+      "research-project-agents"
+    ],
+    "privacyPolicyURL": "https://humanpen.net/legal/privacy",
+    "termsOfServiceURL": "https://humanpen.net/legal/terms",
+    "screenshots": [
+      "./assets/screenshot-og.png"
+    ],
+    "brandColor": "#0F766E",
+    "defaultPrompt": "Help me humanize or translate a document file with HumanPen while preserving formatting."
+  },
+  "skills": "./skills/"
+}
